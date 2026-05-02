@@ -1,0 +1,62 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Standard user document for authentication and base info.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "email", "createdAt"]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "Extended user profile with gamification stats.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "age": { "type": "number" },
+        "instagram": { "type": "string" },
+        "bio": { "type": "string" },
+        "goals": { "type": "string" },
+        "totalBalance": { "type": "number", "description": "Current total balance (starts at 100)" },
+        "totalGains": { "type": "number", "description": "Sum of all transactions" },
+        "lastActive": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "totalBalance", "totalGains"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "A single financial gain entry.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "amount": { "type": "number" },
+        "description": { "type": "string" },
+        "method": { "type": "string", "enum": ["venda", "troca", "serviço", "outros"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "userId", "amount", "description", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Read-only for users, managed by auth system (simulated here)."
+    },
+    "/profiles/{userId}": {
+      "schema": "Profile",
+      "description": "Public rankings and individual profile data."
+    },
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Immutable log of all financial entries."
+    }
+  }
+}
